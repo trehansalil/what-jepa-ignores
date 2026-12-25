@@ -13,7 +13,7 @@ Run 2026-12-25. Code: `e4_pretrained.py`, `e4_data.py`, `e4_models.py`, `e4_prob
 | DINOv2 L/14 | 91.2 | 92.3 | 0.997 | 0.77 |
 | Random-init ViT-H/14 | 16.8 | 10.8 | 0.913 | 3.85 |
 | Raw pixels | 16.5 | 11.2 | 0.849 | 5.06 |
-| Guess the mean | 1.0 | 2.7 | 0 | 13.05 |
+| Guess the mean | 1.0 | 2.7 | 0 | 13.04 |
 
 RMSE is the root mean squared Euclidean distance over (x, y), the same definition as E1 (it is sqrt(2) times a per-coordinate RMSE; MAE in the JSON stays per coordinate). One position step is about 1.03 px of the 64 px image. E1 and E4 errors are still not comparable: different images and position units.
 
@@ -37,7 +37,7 @@ RMSE is the root mean squared Euclidean distance over (x, y), the same definitio
 | DINOv2 L/14, CLS, CIFAR100 full 50k/10k | 93.55 | 93.4 | matches |
 | DINOv2 L/14, CLS, Pets | 96.4 | 96.6 | matches |
 | DINOv2 L/14, CLS, CIFAR100 10k/5k | 91.9 | 93.4 | lower, smaller train set |
-| MAE H/14, CLS, CIFAR100 10k/5k | 79.2 | 77.3 or 83.9 (two protocols) | between them; full split not run, so unconfirmed |
+| MAE H/14, CLS, CIFAR100 full 50k/10k | 84.19 | 83.9 (DINOv2 paper, Table 8) | close; the I-JEPA paper reports 77.3 under its own protocol |
 
 ## I-JEPA normalisation
 

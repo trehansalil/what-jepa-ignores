@@ -1246,5 +1246,41 @@
   "reg": 0.0001,
   "n_train": 10000,
   "n_test": 5000
+ },
+ {
+  "dataset": "cifar100full",
+  "model": "mae_h14",
+  "feature": "mean",
+  "seed": 0,
+  "dim": 1280,
+  "accuracy": 83.35000000000001,
+  "reg": 0.01,
+  "n_train": 50000,
+  "n_test": 10000,
+  "n_iter": 199
+ },
+ {
+  "dataset": "cifar100full",
+  "model": "mae_h14",
+  "feature": "last4",
+  "seed": 0,
+  "dim": 5120,
+  "accuracy": 83.5,
+  "reg": 0.01,
+  "n_train": 50000,
+  "n_test": 10000,
+  "n_iter": 113
+ },
+ {
+  "dataset": "cifar100full",
+  "model": "mae_h14",
+  "feature": "cls",
+  "seed": 0,
+  "dim": 1280,
+  "accuracy": 84.19,
+  "reg": 0.01,
+  "n_train": 50000,
+  "n_test": 10000,
+  "n_iter": 181
  }
 ]
