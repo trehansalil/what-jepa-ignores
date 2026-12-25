@@ -114,3 +114,68 @@ def test_render_and_noise_modes():
         assert torch.allclose(a * C.MAX_STEP, p2 - p1)
         assert torch.allclose(n1, n2, atol=1e-5) == (mode != "fresh")
         assert torch.allclose(n1[0], n1[1], atol=1e-5) == (mode == "shared")
+
+
+# ------------------------------------------------ hand examples from post 2
+
+def column(*values):
+    return torch.tensor(values, dtype=torch.float64)[:, None]
+
+
+def copied():
+    """Four videos, two numbers, the second a copy of the first."""
+    return column(-1, -1, 1, 1).repeat(1, 2)
+
+
+def independent():
+    return torch.cat([column(-1, -1, 1, 1), column(-1, 1, -1, 1)], dim=1)
+
+
+def test_vicreg_hand_examples():
+    """C12: variance hinge and covariance / 25, as weighted in e1_toy.train."""
+    for z, hinge, cov25 in ((torch.zeros(4, 2, dtype=torch.float64), 0.99, 0.0),
+                            (copied(), 0.0, (32 / 9) / 2 / 25),
+                            (independent(), 0.0, 0.0)):
+        var, cov = C.vicreg_terms(z)
+        assert abs(var.item() - hinge) < 1e-12
+        assert abs(cov.item() / 25 - cov25) < 1e-12
+    assert round((32 / 9) / 2, 2) == 1.78
+    assert round((32 / 9) / 2 / 25, 3) == 0.071
+
+
+def test_sigreg_hand_examples():
+    """C15: one direction, four videos, the integral over the whole line."""
+    for x, score in ((column(0, 0, 0, 0), 1.64),
+                     (column(-1, -1, 1, 1), 0.44),
+                     (column(-3, -3, 3, 3), 9.31)):
+        exact = closed_form(x[:, 0]).item()
+        assert round(exact, 2) == score
+        got = C.epps_pulley(x, knots=4001, t_max=8.0)[0].item()
+        assert abs(got - exact) < 1e-4
+
+
+def test_sigreg_scores_a_copied_number_along_the_difference():
+    """C16: projected on (1, -1) / sqrt(2), two copies give all zeros."""
+    direction = torch.tensor([[1.0], [-1.0]], dtype=torch.float64) / math.sqrt(2)
+    proj = copied() @ direction
+    assert torch.equal(proj, torch.zeros(4, 1, dtype=torch.float64))
+    got = C.epps_pulley(proj, knots=4001, t_max=8.0)[0].item()
+    assert round(got, 2) == 1.64
+
+
+def test_collapsed_batch_losses():
+    """C11, C14: a constant output costs weight x 0.99 (VICReg) or
+    lambda x 102.9 (SIGReg, the code's 17-point rule, batch of 256)."""
+    z = torch.zeros(256, C.EMB_DIM)
+    var, cov = C.vicreg_terms(z)
+    assert abs(0.01 * (var + cov / 25).item() - 0.0099) < 1e-8
+    assert abs(C.sigreg(z).item() - 102.9) < 0.05
+
+
+def test_vicreg_cannot_see_a_video_that_never_changes():
+    """C23: same embedding in both frames gives no penalty and no error."""
+    z1 = independent()
+    z2 = z1.clone()
+    var, cov = C.vicreg_terms(z1)
+    assert var.item() == 0 and cov.item() == 0
+    assert torch.nn.functional.mse_loss(z1, z2).item() == 0

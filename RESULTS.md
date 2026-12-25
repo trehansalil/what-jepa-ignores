@@ -131,6 +131,25 @@ Probe error in px; "c" marks a collapsed run.
 
 The grid was extended downwards once, because the first choices sat on its lower edge. The chosen VICReg and SIGReg weights are close to the point where training collapses. The autoencoder-style predictor and the no-anti-collapse arm have no weight to tune; the shared learning rate was not tuned.
 
+### Guard weights with 3 seeds (added 2026-12-25)
+
+The table above is unchanged: it is seed 100 only, and the weights were chosen from it. For VICReg and SIGReg, the six weights that had no other clean-frame run were repeated with seeds 1 and 2 (`tune_seeds.py`, `results/tune_seeds.csv`, raw files in `results/tune_seeds/`). Seed 100 values are read from `results/tune/`.
+
+| method, weight | seed 100 | seed 1 | seed 2 | loss at seeds 100, 1, 2 |
+|---|---|---|---|---|
+| VICReg 0.01 | 11.09 c | 11.05 c | 11.08 c | 0.009900, 0.009900, 0.009900 |
+| VICReg 0.03 | 1.41 | 1.49 | 1.24 | 0.0130, 0.0134, 0.0134 |
+| SIGReg 0.0001 | 11.09 c | 11.04 c | 10.94 c | 0.010293, 0.010292, 0.010292 |
+| SIGReg 0.0003 | 11.09 c | 10.71 c | 10.82 c | 0.030877 (all three) |
+| SIGReg 0.001 | 11.03 c | 10.07 c | 11.09 c | 0.102924 (all three) |
+| SIGReg 0.3 | 0.357 | 0.327 | 0.343 | 0.579, 0.460, 0.556 |
+
+"c" still means collapsed: embedding std at most 0.000031 and loss equal to the penalty for a constant output. In some of these runs the probe reads a little position from the tiny remaining variation (down to 10.07 px), so "c" does not always mean exactly 11.0 px.
+
+The other guard weights already had clean-frame runs with seeds 0, 1, 2 (not seed 100). Mean (min to max), from `results/e1_summary.csv` and `results/sweep.csv`: VICReg 0.1: 0.088 (0.083 to 0.090), 0.3: 0.116 (0.110 to 0.119), 1: 0.155 (0.143 to 0.167), 3: 0.185 (0.178 to 0.189). SIGReg 0.003: 0.069 (0.061 to 0.077), 0.01: 0.100 (0.098 to 0.104), 0.03: 0.150 (0.141 to 0.155), 0.1: 0.250 (0.235 to 0.261).
+
+The order of the weights by error is the same as in the seed 100 table. EMA decays 0.9 and 0.95 are not guard weights in this sense and remain at one seed. No frozen-noise or fresh-noise run was added.
+
 Our SIGReg lambda multiplies our own statistic (times N, our quadrature, added to the prediction loss), so it is **not comparable** to the lambda in the LeJEPA paper.
 
 ## Setup
@@ -155,6 +174,7 @@ python -m pytest test_maths.py
 python e1_toy.py tune
 python e1_toy.py grid
 python followups.py sweep longrun mechanism variants
+python tune_seeds.py
 ```
 
 Finished cells are skipped on rerun; a cell made with other steps or weight stops the run. Set `JEPA_GPU_LOCK` to a directory path to serialise GPU use with other jobs. Follow-up numbers: `results/{sweep,longrun,mechanism,variants}.csv` and `_summary.csv`.
