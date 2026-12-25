@@ -1,0 +1,17 @@
+{
+ "method": "jepa_none",
+ "mode": "shared",
+ "alpha": 1.0,
+ "seed": 2,
+ "weight": null,
+ "steps": 10000,
+ "pred_loss": 1.5983216528070443e-08,
+ "loss": 1.5983216528070443e-08,
+ "rmse": 10.722104723575356,
+ "r2": 0.06561833643750248,
+ "ridge_lambda": 0.1,
+ "emb_std": 2.0525371561953105e-05,
+ "eff_rank": 27.370577137782753,
+ "within_video_var_frac": 0.9576390034698528,
+ "seconds": 61.2
+}

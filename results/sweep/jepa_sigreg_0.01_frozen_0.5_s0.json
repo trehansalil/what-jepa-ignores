@@ -1,0 +1,22 @@
+{
+ "settings": {
+  "steps": 10000,
+  "weight": 0.01
+ },
+ "rows": [
+  {
+   "method": "jepa_sigreg",
+   "mode": "frozen",
+   "alpha": 0.5,
+   "seed": 0,
+   "weight": 0.01,
+   "step": 10000,
+   "rmse": 10.403073495894224,
+   "r2": 0.10260008450462743,
+   "ridge_lambda": 0.0001,
+   "emb_std": 1.141367668718077,
+   "eff_rank": 9.269186723828572,
+   "within_video_var_frac": 0.00022351338000835543
+  }
+ ]
+}

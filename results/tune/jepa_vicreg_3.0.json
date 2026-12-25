@@ -1,0 +1,17 @@
+{
+ "method": "jepa_vicreg",
+ "mode": "none",
+ "alpha": 0.0,
+ "seed": 100,
+ "weight": 3.0,
+ "steps": 10000,
+ "pred_loss": 0.02169937826693058,
+ "loss": 0.16412672400474548,
+ "rmse": 0.2014189050461788,
+ "r2": 0.9996704559862741,
+ "ridge_lambda": 1e-06,
+ "emb_std": 1.0298037024796904,
+ "eff_rank": 95.17519827995,
+ "within_video_var_frac": 0.774578906211347,
+ "seconds": 37.7
+}

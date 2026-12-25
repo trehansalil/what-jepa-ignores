@@ -1,0 +1,17 @@
+{
+ "method": "pixel",
+ "mode": "frozen",
+ "alpha": 0.5,
+ "seed": 2,
+ "weight": null,
+ "steps": 10000,
+ "pred_loss": 0.8771666288375854,
+ "loss": 0.8771666288375854,
+ "rmse": 1.3047196222226825,
+ "r2": 0.9859517580009168,
+ "ridge_lambda": 0.0001,
+ "emb_std": 0.14615612324727925,
+ "eff_rank": 25.50928664904783,
+ "within_video_var_frac": 0.14289055688170518,
+ "seconds": 46.9
+}

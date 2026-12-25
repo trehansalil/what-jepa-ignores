@@ -1,0 +1,5 @@
+hf/
+features/
+data/
+__pycache__/
+*.tmp

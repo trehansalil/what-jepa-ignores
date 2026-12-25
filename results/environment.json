@@ -1,0 +1,23 @@
+{
+ "torch": "2.16.0",
+ "python": "3.12.13",
+ "system": "Darwin",
+ "release": "27.0.1",
+ "machine": "arm64",
+ "device": "mps",
+ "steps": 10000,
+ "batch": 256,
+ "lr": 0.001,
+ "emb_dim": 128,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "tune_seed": 100,
+ "probe_train_val_test": [
+  8000,
+  2000,
+  4000
+ ]
+}

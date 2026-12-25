@@ -1,0 +1,42 @@
+[
+ {
+  "method": "untrained",
+  "mode": "shared",
+  "alpha": 0.5,
+  "seed": 0,
+  "rmse": 3.975092006852964,
+  "r2": 0.8701922808820158,
+  "ridge_lambda": 1.0,
+  "emb_std": 0.009596347764389583,
+  "eff_rank": 106.72525880360234,
+  "within_video_var_frac": 0.7609468200774735
+ },
+ {
+  "method": "raw_pixels",
+  "mode": "shared",
+  "alpha": 0.5,
+  "seed": 0,
+  "rmse": 0.0001640624473988582,
+  "r2": 0.9999999997789308,
+  "ridge_lambda": 0.0001,
+  "emb_std": 0.3175341402462888,
+  "eff_rank": 339.69972974236447,
+  "within_video_var_frac": 0.7959959270627196
+ },
+ {
+  "method": "mean_position",
+  "mode": "shared",
+  "alpha": 0.5,
+  "seed": 0,
+  "rmse": 11.033072923499315,
+  "r2": -0.00028917232725944597
+ },
+ {
+  "method": "matched_filter",
+  "mode": "shared",
+  "alpha": 0.5,
+  "seed": 0,
+  "rmse": 0.43886127642242506,
+  "r2": 0.9984171930610812
+ }
+]

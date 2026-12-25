@@ -1,0 +1,52 @@
+{
+ "sizes": {
+  "dsprites_pool": 15000,
+  "pets_train": null,
+  "pets_test": null,
+  "cifar100_train": 10000,
+  "cifar100_test": 5000
+ },
+ "dsprites_train": 10000,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "torch": "2.16.0",
+ "models": {
+  "ijepa_h14": {
+   "repo": "facebook/ijepa_vith14_1k",
+   "revision": "f157467ea509bc356ff9f61fd3c0d840eec5e04e"
+  },
+  "mae_h14": {
+   "repo": "facebook/vit-mae-huge",
+   "revision": "fb81d96af90a5819874d638f8f576033f04e38ef"
+  },
+  "dinov2_l14": {
+   "repo": "facebook/dinov2-large",
+   "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c"
+  },
+  "random_h14": {
+   "repo": "facebook/ijepa_vith14_1k",
+   "revision": "f157467ea509bc356ff9f61fd3c0d840eec5e04e"
+  },
+  "ijepa_h14_imnorm": {
+   "repo": "facebook/ijepa_vith14_1k",
+   "revision": "f157467ea509bc356ff9f61fd3c0d840eec5e04e"
+  }
+ },
+ "datasets": {
+  "dsprites": {
+   "repo": "dpdl-benchmark/dsprites",
+   "revision": "4ee51f5b3e7ce916a5d6c1722b4f976874e54073"
+  },
+  "pets": {
+   "repo": "timm/oxford-iiit-pet",
+   "revision": "089695c834a7deb60505b7cc506672db1c31a6aa"
+  },
+  "cifar100": {
+   "repo": "uoft-cs/cifar100",
+   "revision": "aadb3af77e9048adbea6b47c21a81e47dd092ae5"
+  }
+ }
+}

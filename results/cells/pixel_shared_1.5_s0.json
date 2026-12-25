@@ -1,0 +1,17 @@
+{
+ "method": "pixel",
+ "mode": "shared",
+ "alpha": 1.5,
+ "seed": 0,
+ "weight": null,
+ "steps": 10000,
+ "pred_loss": 0.015461048111319542,
+ "loss": 0.015461048111319542,
+ "rmse": 7.847868925184142,
+ "r2": 0.4937198278830586,
+ "ridge_lambda": 0.0001,
+ "emb_std": 0.0013594345311925243,
+ "eff_rank": 12.56318170704295,
+ "within_video_var_frac": 0.5277816960862471,
+ "seconds": 59.2
+}

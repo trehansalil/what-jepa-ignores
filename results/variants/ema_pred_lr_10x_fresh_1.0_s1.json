@@ -1,0 +1,23 @@
+{
+ "settings": {
+  "steps": 10000,
+  "weight": 0.99,
+  "pred_lr_mult": 10.0
+ },
+ "rows": [
+  {
+   "method": "ema_pred_lr_10x",
+   "mode": "fresh",
+   "alpha": 1.0,
+   "seed": 1,
+   "weight": 0.99,
+   "step": 10000,
+   "rmse": 11.056095600283319,
+   "r2": 0.00956697879957541,
+   "ridge_lambda": 1000.0,
+   "emb_std": 0.00026689758972706226,
+   "eff_rank": 62.677726170371834,
+   "within_video_var_frac": 0.9552376337689126
+  }
+ ]
+}

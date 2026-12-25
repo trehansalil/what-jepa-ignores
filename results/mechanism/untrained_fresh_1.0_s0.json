@@ -1,0 +1,23 @@
+{
+ "settings": {
+  "steps": 0,
+  "weight": null
+ },
+ "rows": [
+  {
+   "method": "untrained",
+   "mode": "fresh",
+   "alpha": 1.0,
+   "seed": 0,
+   "step": 0,
+   "rmse": 10.866712148305297,
+   "r2": 0.017977410569838204,
+   "ridge_lambda": 100.0,
+   "emb_std": 0.022329805575091462,
+   "eff_rank": 121.98844165985633,
+   "within_video_var_frac": 0.9975755620965054,
+   "retrieval_top1": 0.00025,
+   "background_r2": 0.0481473980279869
+  }
+ ]
+}

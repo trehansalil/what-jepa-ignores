@@ -1,0 +1,18 @@
+{
+ "method": "jepa_ema",
+ "mode": "fresh",
+ "alpha": 1.0,
+ "seed": 0,
+ "weight": 0.99,
+ "steps": 10000,
+ "pred_loss": 1.1591784243591974e-07,
+ "loss": 1.1591784243591974e-07,
+ "rmse": 10.928482863617882,
+ "r2": 0.006779780626130438,
+ "ridge_lambda": 10.0,
+ "emb_std": 0.0003142133620387417,
+ "eff_rank": 55.693938053123766,
+ "within_video_var_frac": 1.0072749302311153,
+ "target_encoder_rmse": 10.927800854087863,
+ "seconds": 25.6
+}

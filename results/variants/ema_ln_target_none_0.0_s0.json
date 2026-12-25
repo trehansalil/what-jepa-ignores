@@ -1,0 +1,23 @@
+{
+ "settings": {
+  "steps": 10000,
+  "weight": 0.99,
+  "ln_target": true
+ },
+ "rows": [
+  {
+   "method": "ema_ln_target",
+   "mode": "none",
+   "alpha": 0.0,
+   "seed": 0,
+   "weight": 0.99,
+   "step": 10000,
+   "rmse": 0.03474836010453114,
+   "r2": 0.9999900758549334,
+   "ridge_lambda": 1e-06,
+   "emb_std": 0.5500315800713514,
+   "eff_rank": 34.52031594077125,
+   "within_video_var_frac": 0.13205838207762952
+  }
+ ]
+}

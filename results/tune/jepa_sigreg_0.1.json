@@ -1,0 +1,17 @@
+{
+ "method": "jepa_sigreg",
+ "mode": "none",
+ "alpha": 0.0,
+ "seed": 100,
+ "weight": 0.1,
+ "steps": 10000,
+ "pred_loss": 0.01773025467991829,
+ "loss": 0.22259312868118286,
+ "rmse": 0.2419217791351335,
+ "r2": 0.9995246271117029,
+ "ridge_lambda": 0.0001,
+ "emb_std": 0.9707868754731019,
+ "eff_rank": 94.08718632624294,
+ "within_video_var_frac": 0.8024260034213696,
+ "seconds": 41.8
+}

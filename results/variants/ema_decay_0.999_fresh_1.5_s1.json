@@ -1,0 +1,22 @@
+{
+ "settings": {
+  "steps": 10000,
+  "weight": 0.999
+ },
+ "rows": [
+  {
+   "method": "ema_decay_0.999",
+   "mode": "fresh",
+   "alpha": 1.5,
+   "seed": 1,
+   "weight": 0.999,
+   "step": 10000,
+   "rmse": 11.102850555160543,
+   "r2": 0.0011725158448868678,
+   "ridge_lambda": 10000.0,
+   "emb_std": 0.00024460020258840117,
+   "eff_rank": 21.117647658713345,
+   "within_video_var_frac": 1.0005428988460323
+  }
+ ]
+}
